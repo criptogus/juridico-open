@@ -1,7 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
-from juridico_open.core import build_index, search, read_document
+
+from juridico_open.core import build_index, read_document, search
+
 
 class LegalIndexTests(unittest.TestCase):
  def setUp(self):

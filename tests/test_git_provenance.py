@@ -1,10 +1,11 @@
-import json
-from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from juridico_open.cli import main
+from pathlib import Path
 from unittest.mock import patch
+
+from juridico_open.cli import main
+
 
 class GitProvenanceTests(unittest.TestCase):
  def test_ignored_and_hidden_modification(self):

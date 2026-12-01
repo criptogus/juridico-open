@@ -1,7 +1,9 @@
 import tempfile
-from pathlib import Path
 import unittest
+from pathlib import Path
+
 from juridico_open.core import build_index, get_article, verify_reference
+
 
 class ArticleTests(unittest.TestCase):
  def test_exact_number_duplicates_and_integrity(self):
