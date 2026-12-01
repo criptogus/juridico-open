@@ -1,14 +1,45 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
+
 [project]
 name = "juridico-open"
-version = "0.2.0"
+version = "0.3.0"
 description = "Legislação rastreável e skills para agentes jurídicos brasileiros"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0.2,<7"]
 license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "criptogus" }]
+keywords = ["direito", "legislação", "brasil", "busca", "fts5", "agentes"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Legal Industry",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Text Processing :: Indexing",
+]
+
+[project.urls]
+Homepage = "https://github.com/criptogus/juridico-open"
+Repository = "https://github.com/criptogus/juridico-open"
+Issues = "https://github.com/criptogus/juridico-open/issues"
+Upstream = "https://github.com/ctresb/leis"
+
 [project.scripts]
 juridico-open = "juridico_open.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "I"]

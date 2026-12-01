@@ -1,8 +1,8 @@
 """Plan an update without executing upstream files. Run from repository root."""
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 UPSTREAM='https://github.com/ctresb/leis.git'
 def git(repo, *args):
