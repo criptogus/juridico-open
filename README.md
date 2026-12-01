@@ -27,7 +27,7 @@ git clone --filter=blob:none --no-checkout https://github.com/ctresb/leis.git da
 git -C data/leis sparse-checkout set --no-cone /constituicao.md /LICENSE /README.md /COBERTURA.md /PROGRESSO.md
 # Use a revisão exata registrada neste projeto:
 git -C data/leis checkout "$(git rev-parse HEAD:data/leis)"
-juridico-open index --corpus data/leis --output .cache/index.sqlite
+juridico-open index --corpus data/leis --output .cache/index.sqlite --progress
 juridico-open search --index .cache/index.sqlite --query 'direitos' --limit 3
 ```
 
@@ -38,16 +38,30 @@ O índice da amostra inclui apenas os Markdown materializados pelo checkout spar
 ```sh
 # Em checkout sparse existente:
 git -C data/leis sparse-checkout disable
-juridico-open index --corpus data/leis --output .cache/index.sqlite
+juridico-open index --corpus data/leis --output .cache/index.sqlite --progress
 ```
 
 Para clone integral desde o início: `git clone --recurse-submodules https://github.com/criptogus/juridico-open.git`. A API do GitHub informa `size=8582635` para o upstream em 01/12/2026, cerca de 8 GB na métrica de armazenamento do repositório. Esse número não mede o download, o checkout descompactado nem o índice; reserve espaço adicional. O volume pode ser grande; o índice é construído por arquivo, mas os arquivos precisam caber no disco. A primeira versão indexa Markdown; não extrai texto de anexos PDF/imagens. Preserva anexos pelo submódulo.
 
 ## Referências verificáveis
 
-A busca literal usa palavras unidas por AND, sem aceitar operadores FTS do usuário. Saída JSON contém `path`, `commit`, `sha256`, `source_url`, `source_origin`, `metadata` e `snippet`. O trecho é uma pista: leia o documento completo. Fonte ausente permanece `null`. A Constituição recupera o link oficial da indicação de fonte em seu cabeçalho, quando presente. A indexação aceita a Constituição e documentos em pastas normativas com os campos `titulo`, `tipo`, `numero` e `fonte`; arquivos auxiliares são excluídos. O relatório informa quantos documentos foram excluídos. Essa classificação é conservadora e pode excluir documentos sem metadados; não certifica cobertura.
+A busca é por dispositivo: cada resultado aponta o artigo e as linhas no arquivo. Palavras são unidas por AND, sem aceitar operadores FTS do usuário. Quando a consulta é um número de artigo (`Art. 5º`), dispositivos com esse número vêm primeiro. Saída JSON contém `path`, `commit`, `sha256`, `source_url`, `source_origin`, `metadata`, `article_number`, `line_start`, `line_end`, `section` e `snippet`; `article_number` é `null` no preâmbulo (título/ementa). O trecho é uma pista: leia o documento completo. Fonte ausente permanece `null`. A Constituição recupera o link oficial da indicação de fonte em seu cabeçalho, quando presente. A indexação aceita a Constituição e documentos em pastas normativas com os campos `titulo`, `tipo`, `numero` e `fonte`; arquivos auxiliares e árvores de auditoria (`_*`, `candidatos/`, `snapshots/`, `backup/`) são excluídos. O relatório informa quantos documentos foram excluídos. Essa classificação é conservadora e pode excluir documentos sem metadados; não certifica cobertura.
 
-Índices da v0.1.0 devem ser reconstruídos para eliminar resultados auxiliares. A ferramenta recusa índices de esquema antigo.
+Índices de schema anterior (v0.1.0 e v0.2.0) precisam ser reconstruídos. A ferramenta recusa schema diferente do atual (`3`).
+
+### Buscar e filtrar
+
+```sh
+juridico-open search --index .cache/index.sqlite --query 'jornada' --limit 10
+juridico-open search --index .cache/index.sqlite --query 'jornada' --jsonl
+juridico-open search --index .cache/index.sqlite --query 'jornada' --tipo 'Lei Ordinária'
+juridico-open search --index .cache/index.sqlite --query 'jornada' --uf SP --ano 2017
+juridico-open search --index .cache/index.sqlite --query 'jornada' --versao compilada
+juridico-open search --index .cache/index.sqlite --query 'jornada' --excluir-revogadas
+juridico-open info --index .cache/index.sqlite
+```
+
+`--excluir-revogadas` remove apenas normas cujo metadado `revogada` é verdadeiro; ausência do campo não prova vigência. Filtros comparam metadados do frontmatter e não interpretam o ordenamento. `--jsonl` emite um objeto por linha.
 
 ### Consultar artigo
 
@@ -61,6 +75,12 @@ Salve um objeto de resultado em `.cache/reference.json`:
 
 ```sh
 juridico-open verify --corpus data/leis --reference .cache/reference.json
+```
+
+Para conferir um lote (JSON array ou JSONL), a saída lista cada item e o código é 1 se qualquer referência falhar:
+
+```sh
+juridico-open verify --corpus data/leis --references .cache/references.json
 ```
 
 Saída `verified: true` comprova integridade e revisão do checkout limpo, não vigência ou interpretação. Códigos: 0 sucesso, 1 referência não verificada, 2 erro de entrada/execução. `index` recusa checkout sujo. Índice anterior é preservado se um arquivo falhar; a falha identifica o arquivo.
@@ -78,6 +98,13 @@ Saída `verified: true` comprova integridade e revisão do checkout limpo, não 
 | [Administrativo](skills/administrativo/SKILL.md) | Atos, licitações e contratos públicos |
 | [Previdenciário](skills/previdenciario/SKILL.md) | Regimes, contribuições e benefícios |
 | [Proteção de dados](skills/protecao-de-dados/SKILL.md) | Fluxos de dados, bases legais e privacidade |
+
+Liste ou copie as skills empacotadas:
+
+```sh
+juridico-open skills
+juridico-open skills --copy ~/.codex/skills
+```
 
 Copie a pasta desejada para o diretório de skills do seu agente (no Codex, `~/.codex/skills/`) ou carregue seu `SKILL.md` nas instruções da aplicação. Skills são instruções portáveis, não modelos treinados nem garantia de competência jurídica. A CLI pode ser encapsulada como ferramenta somente leitura por qualquer framework; não exige provedor de LLM.
 
