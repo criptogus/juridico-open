@@ -14,7 +14,7 @@ Python >=3.11. Em uma pasta de trabalho:
 
 ```sh
 python3 -m venv .venv
-. .venv/bin/activate
+. .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install https://github.com/criptogus/juridico-open/releases/download/v0.3.1/juridico_open-0.3.1-py3-none-any.whl
 juridico-open download-index
 juridico-open search --query 'proteção dados pessoais' --limit 3
@@ -33,19 +33,21 @@ Python >=3.11, Git e SQLite com FTS5. Execute na raiz do projeto:
 git clone https://github.com/criptogus/juridico-open.git
 cd juridico-open
 python3 -m venv .venv
-. .venv/bin/activate
+. .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -e .
 ```
 
 Para materializar rapidamente um recorte na revisão exata registrada neste projeto e já indexar:
 
 ```sh
-# Amostra mínima (~180 KB) ou códigos essenciais + súmulas:
+# Amostra mínima (~180 KB materializados) ou códigos essenciais + súmulas:
 juridico-open fetch --preset amostra
 juridico-open fetch --preset essencial
 # Opcionalmente combine um estado específico:
 juridico-open fetch --preset essencial --uf SP
 ```
+
+O primeiro `fetch` clona o acervo com `--filter=blob:none`: o recorte materializado é pequeno, mas o clone baixa antes a árvore completa do upstream, cerca de 540 MB, e isso leva alguns minutos. Os `fetch` seguintes reaproveitam esse clone.
 
 Ou manualmente via Git sparse-checkout:
 
@@ -74,7 +76,7 @@ Para clone integral desde o início: `git clone --recurse-submodules https://git
 
 A busca é por dispositivo: cada resultado aponta o artigo e as linhas no arquivo. Palavras são unidas por AND, sem aceitar operadores FTS do usuário. Quando a consulta é um número de artigo (`Art. 5º`), dispositivos com esse número vêm primeiro. Saída JSON contém `path`, `commit`, `sha256`, `source_url`, `source_origin`, `metadata`, `article_number`, `line_start`, `line_end`, `section` e `snippet`; `article_number` é `null` no preâmbulo (título/ementa). O trecho é uma pista: leia o documento completo. Fonte ausente permanece `null`. A Constituição recupera o link oficial da indicação de fonte em seu cabeçalho, quando presente. A indexação aceita a Constituição e documentos em pastas normativas com os campos `titulo`, `tipo`, `numero` e `fonte` (o número pode estar vazio nas normas não numeradas); arquivos auxiliares e árvores de auditoria (`_*`, `candidatos/`, `snapshots/`, `backup/`) são excluídos. O relatório informa quantos documentos foram excluídos. Essa classificação é conservadora e pode excluir documentos sem metadados; não certifica cobertura.
 
-Índices de schema anterior (v0.1.0 e v0.2.0) precisam ser reconstruídos. A ferramenta recusa schema diferente do atual (`3`).
+Índices de schema anterior (v0.1.0 e v0.2.0) precisam ser reconstruídos. A ferramenta recusa schema diferente do atual (`4`).
 
 ### Buscar e filtrar
 
