@@ -170,14 +170,13 @@ Roteiros: [pesquisa](examples/pesquisa.md), [contratos](examples/contratos.md), 
 
 [Sincronização](docs/sync.md): verificação diária às 06:00 UTC (03:00 em São Paulo), PR quando houver mudança, sem merge automático. A execução depende do GitHub Actions e das políticas de permissões da conta.
 
-[Validação](docs/validation.md) distingue testes offline, smoke test real e limites. [Avaliação das skills](evals/README.md) registra sete casos sintéticos executados, com respostas e limites; não certifica qualidade jurídica. Para contribuir: [CONTRIBUTING.md](CONTRIBUTING.md).
+[Validação](docs/validation.md) distingue testes offline, smoke test real e limites. [Avaliação das skills](evals/README.md) tem 16 casos sintéticos cobrindo as nove skills, com respostas de referência para testar o avaliador, e registra um smoke test anterior de sete casos executados; não certifica qualidade jurídica. Para contribuir: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licença e atribuição
 
 Código e skills próprios: [MIT](LICENSE). Acervo: [ctresb/leis](https://github.com/ctresb/leis), autoria e condições preservadas em [NOTICE](NOTICE) e na licença upstream. As condições do acervo não são substituídas pela licença deste projeto. Sem afiliação presumida com o upstream.
 
-
-## Integração dos PRs de busca e agentes
+## Busca, MCP e avaliações em detalhe
 
 O índice integrado usa **schema 4**. Reconstrua índices anteriores; as variantes anteriores de schema 3 têm contratos incompatíveis.
 
@@ -185,6 +184,6 @@ O índice integrado usa **schema 4**. Reconstrua índices anteriores; as variant
 
 `juridico-open mcp --index .cache/index.sqlite [--corpus data/leis]` expõe ferramentas somente leitura em inglês e os aliases portugueses `buscar_legislacao`, `ler_artigo`, `verificar_referencia`. Verificação exige corpus e revalida a revisão a cada chamada. Resultados são dados não confiáveis, com limites de saída.
 
-`download-index` baixa um índice publicado nas releases `indice-v4-*`, confere checksum e compatibilidade antes de substituir o arquivo existente. O workflow de índice está disponível, mas seu merge não implica que um artefato pronto já foi publicado. O workflow PyPI exige configurar trusted publishing; não publica um pacote apenas pelo merge.
+`download-index` baixa um índice publicado nas releases `indice-v4-*`, confere checksum e compatibilidade antes de substituir o arquivo existente. O índice da revisão fixada do acervo está publicado ([validação](docs/validation.md)); uma nova revisão só tem índice pronto depois que o workflow `Release index` concluir. O workflow PyPI exige configurar trusted publishing; não publica um pacote apenas pelo merge.
 
 As avaliações têm 16 casos cobrindo as nove skills. `python scripts/run_evals.py --responses evals/respostas-referencia.jsonl` testa o avaliador com respostas de referência; não é uma execução independente de modelo nem comprova acurácia jurídica. Use `--command` para avaliar outro agente e registre seus resultados separadamente.

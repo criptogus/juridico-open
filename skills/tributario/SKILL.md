@@ -15,6 +15,7 @@ Perguntas sobre quanto e onde pagar, quem é responsável, como um auto de infra
 | Normas gerais | CTN (Lei 5.172/1966) | `federal/leis-ordinarias/1966/lei-5172-1966-10-25.md` |
 | Reforma do consumo | EC 132/2023 | `federal/emendas-constitucionais/2023/emc-132-2023-12-20.md` |
 | IBS, CBS e Imposto Seletivo | LC 214/2025 | `federal/leis-complementares/2025/lcp-214-2025-01-16.md` |
+| Comitê Gestor do IBS, processo administrativo do IBS e normas gerais do ITCMD | LC 227/2026 | `federal/leis-complementares/2026/lcp-227-2026-01-13.md` |
 | ISS | LC 116/2003 (alterada pela LC 157/2016) | `federal/leis-complementares/2003/lcp-116-2003-07-31.md` |
 | ICMS | LC 87/1996 | `federal/leis-complementares/1996/lcp-87-1996-09-13.md` |
 | Simples Nacional | LC 123/2006 | `federal/leis-complementares/2006/lcp-123-2006-12-14.md` |
@@ -29,7 +30,7 @@ Perguntas sobre quanto e onde pagar, quem é responsável, como um auto de infra
 2. **Decomponha a regra-matriz**: fato gerador (CTN, arts. 114 a 116), sujeito passivo e responsável (arts. 121, 128 a 138), base de cálculo, alíquota e momento.
 3. **Fixe período e local.** Anterioridade e noventena (CF, art. 150, III, "b" e "c") definem a lei aplicável no tempo. No ISS, o local de incidência segue a LC 116/2003, art. 3º, com exceções; a alíquota vem da lei do município, dentro dos limites dos arts. 8º e 8º-A.
 4. **Regime da empresa**: Simples Nacional (LC 123/2006, art. 3º e anexos), lucro presumido ou lucro real. O regime muda alíquotas e obrigações acessórias.
-5. **Reforma tributária**: para fatos a partir de 2026, verifique o cronograma de transição da EC 132/2023 e da LC 214/2025 antes de afirmar qual tributo incide naquele ano.
+5. **Reforma tributária**: para fatos a partir de 2026, verifique o cronograma de transição da EC 132/2023 e da LC 214/2025 antes de afirmar qual tributo incide naquele ano. Para o Comitê Gestor, o processo administrativo do IBS e o ITCMD, leia a LC 227/2026.
 6. **Contencioso**: lançamento (CTN, art. 142), suspensão da exigibilidade (art. 151), decadência (arts. 150, § 4º, e 173) e prescrição (art. 174). Calcule datas com o marco correto.
 7. **Cálculo**: entregue cenários com base, alíquota e fonte de cada número. Alíquota municipal ou estadual não localizada fica como campo pendente.
 
